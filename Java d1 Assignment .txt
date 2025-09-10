@@ -1,0 +1,170 @@
+
+// Assignment 1: Swap two integers without using a third variable
+import java.util.Scanner;
+
+class Assignment1_SwapNumbers {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+
+```
+    System.out.print("Enter first number: ");
+    int a = scanner.nextInt();
+    System.out.print("Enter second number: ");
+    int b = scanner.nextInt();
+    
+    System.out.println("Before swapping: a = " + a + ", b = " + b);
+    
+    // Swapping without third variable using arithmetic operations
+    a = a + b;
+    b = a - b;
+    a = a - b;
+    
+    System.out.println("After swapping: a = " + a + ", b = " + b);
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 2: Simple calculator using command-line arguments
+class Assignment2_Calculator {
+public static void main(String[] args) {
+if (args.length != 3) {
+System.out.println(“Usage: java Assignment2_Calculator <number1> <operator> <number2>”);
+System.out.println(“Operators: +, -, *, /”);
+return;
+}
+
+```
+    try {
+        double num1 = Double.parseDouble(args[0]);
+        String operator = args[1];
+        double num2 = Double.parseDouble(args[2]);
+        double result = 0;
+        
+        switch (operator) {
+            case "+":
+                result = num1 + num2;
+                break;
+            case "-":
+                result = num1 - num2;
+                break;
+            case "*":
+                result = num1 * num2;
+                break;
+            case "/":
+                if (num2 != 0) {
+                    result = num1 / num2;
+                } else {
+                    System.out.println("Error: Division by zero!");
+                    return;
+                }
+                break;
+            default:
+                System.out.println("Error: Invalid operator. Use +, -, *, or /");
+                return;
+        }
+        
+        System.out.println(num1 + " " + operator + " " + num2 + " = " + result);
+        
+    } catch (NumberFormatException e) {
+        System.out.println("Error: Please enter valid numbers.");
+    }
+}
+```
+
+}
+
+// Assignment 3: Calculate age from birth year
+class Assignment3_AgeCalculator {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+
+```
+    System.out.print("Enter your birth year: ");
+    int birthYear = scanner.nextInt();
+    
+    int currentYear = 2024;
+    int age = currentYear - birthYear;
+    
+    System.out.println("You are " + age + " years old.");
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 4: BMI Calculator
+class Assignment4_BMICalculator {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+
+```
+    System.out.print("Enter your weight in kilograms: ");
+    double weight = scanner.nextDouble();
+    
+    System.out.print("Enter your height in meters: ");
+    double height = scanner.nextDouble();
+    
+    double bmi = weight / (height * height);
+    
+    System.out.printf("Your BMI is %.2f.%n", bmi);
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 5: Check if number is odd or even
+class Assignment5_OddEven {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+
+```
+    System.out.print("Enter a number: ");
+    int number = scanner.nextInt();
+    
+    if (number % 2 == 0) {
+        System.out.println(number + " is an Even number.");
+    } else {
+        System.out.println(number + " is an Odd number.");
+    }
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 6: Check if city is an IT city
+class Assignment6_ITCityChecker {
+public static void main(String[] args) {
+Scanner scanner = new Scanner(System.in);
+
+```
+    System.out.print("Enter a city name: ");
+    String city = scanner.nextLine().trim();
+    
+    // Convert to lowercase for case-insensitive comparison
+    String cityLower = city.toLowerCase();
+    
+    // IT cities list
+    String[] itCities = {"delhi", "mumbai", "kolkata", "bangalore", "chennai", "hyderabad"};
+    
+    boolean isITCity = false;
+    for (String itCity : itCities) {
+        if (cityLower.equals(itCity)) {
+            isITCity = true;
+            break;
+        }
+    }
+    
+    if (isITCity) {
+        System.out.println(city + " is an IT City.");
+    } else {
+        System.out.println(city + " is not an IT City.");
+    }
+    scanner.close();
+}
+```
+
+}

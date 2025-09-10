@@ -1,0 +1,869 @@
+import java.util.Scanner;
+
+/**
+
+- Employee class demonstrating encapsulation, abstraction, and proper naming conventions
+- Manages employee salary and work hours with bonus calculations
+  */
+  class Employee {
+  // Private instance variables (Encapsulation)
+  private double baseSalary;
+  private int workHoursPerDay;
+  private double finalSalary;
+  private String employeeName;
+  private int employeeId;
+  
+  // Static variables for bonus criteria
+  private static final double LOW_SALARY_THRESHOLD = 500.0;
+  private static final double LOW_SALARY_BONUS = 10.0;
+  private static final int OVERTIME_HOURS_THRESHOLD = 6;
+  private static final double OVERTIME_BONUS = 5.0;
+  
+  // Default constructor
+  public Employee() {
+  this.baseSalary = 0.0;
+  this.workHoursPerDay = 0;
+  this.finalSalary = 0.0;
+  this.employeeName = “”;
+  this.employeeId = 0;
+  }
+  
+  // Parameterized constructor
+  public Employee(String name, int id) {
+  this();
+  this.employeeName = name;
+  this.employeeId = id;
+  }
+  
+  /**
+  - Method to get employee information including salary and work hours
+  - @param salary - base salary of the employee
+  - @param hoursPerDay - number of work hours per day
+    */
+    public void getInfo(double salary, int hoursPerDay) {
+    if (isValidSalary(salary) && isValidWorkHours(hoursPerDay)) {
+    this.baseSalary = salary;
+    this.workHoursPerDay = hoursPerDay;
+    this.finalSalary = salary; // Initialize final salary with base salary
+    
+    ```
+     System.out.println("Employee information updated successfully!");
+     System.out.println("Base Salary: $" + this.baseSalary);
+     System.out.println("Work Hours per Day: " + this.workHoursPerDay + " hours");
+    ```
+    
+    } else {
+    System.out.println(“Invalid input! Please provide valid salary and work hours.”);
+    }
+    }
+  
+  /**
+  - Method to add bonus to salary if base salary is less than $500
+  - Adds $10 to the final salary if condition is met
+    */
+    public void addSal() {
+    if (isEligibleForSalaryBonus()) {
+    this.finalSalary += LOW_SALARY_BONUS;
+    System.out.println(“Low salary bonus applied: +$” + LOW_SALARY_BONUS);
+    } else {
+    System.out.println(“Employee not eligible for low salary bonus.”);
+    }
+    }
+  
+  /**
+  - Method to add bonus to salary based on work hours
+  - Adds $5 to the final salary if work hours > 6 per day
+    */
+    public void addWork() {
+    if (isEligibleForOvertimeBonus()) {
+    this.finalSalary += OVERTIME_BONUS;
+    System.out.println(“Overtime bonus applied: +$” + OVERTIME_BONUS);
+    } else {
+    System.out.println(“Employee not eligible for overtime bonus.”);
+    }
+    }
+  
+  // Private helper methods (Abstraction)
+  
+  /**
+  - Validates if the provided salary is valid
+  - @param salary - salary to validate
+  - @return true if salary is valid, false otherwise
+    */
+    private boolean isValidSalary(double salary) {
+    return salary >= 0;
+    }
+  
+  /**
+  - Validates if the provided work hours are valid
+  - @param hours - work hours to validate
+  - @return true if hours are valid, false otherwise
+    */
+    private boolean isValidWorkHours(int hours) {
+    return hours >= 0 && hours <= 24;
+    }
+  
+  /**
+  - Checks if employee is eligible for low salary bonus
+  - @return true if eligible, false otherwise
+    */
+    private boolean isEligibleForSalaryBonus() {
+    return this.baseSalary < LOW_SALARY_THRESHOLD && this.baseSalary > 0;
+    }
+  
+  /**
+  - Checks if employee is eligible for overtime bonus
+  - @return true if eligible, false otherwise
+    */
+    private boolean isEligibleForOvertimeBonus() {
+    return this.workHoursPerDay > OVERTIME_HOURS_THRESHOLD;
+    }
+  
+  /**
+  - Calculates and applies all applicable bonuses
+    */
+    public void calculateFinalSalary() {
+    System.out.println(”\n— Calculating Final Salary —”);
+    addSal();    // Check and apply salary bonus
+    addWork();   // Check and apply overtime bonus
+    System.out.println(“Final salary calculation completed.”);
+    }
+  
+  /**
+  - Displays complete employee information and salary breakdown
+    */
+    public void displayEmployeeInfo() {
+    System.out.println(”\n=== EMPLOYEE INFORMATION ===”);
+    System.out.println(“Employee Name: “ + (employeeName.isEmpty() ? “Not specified” : employeeName));
+    System.out.println(“Employee ID: “ + (employeeId == 0 ? “Not specified” : employeeId));
+    System.out.println(“Base Salary: $” + baseSalary);
+    System.out.println(“Work Hours per Day: “ + workHoursPerDay + “ hours”);
+    System.out.println(“Final Salary: $” + finalSalary);
+    
+    // Calculate and display bonus breakdown
+    double totalBonus = finalSalary - baseSalary;
+    if (totalBonus > 0) {
+    System.out.println(“Total Bonus Applied: $” + totalBonus);
+    } else {
+    System.out.println(“No bonus applied.”);
+    }
+    System.out.println(”===============================\n”);
+    }
+  
+  // Getter methods (Encapsulation)
+  public double getBaseSalary() {
+  return baseSalary;
+  }
+  
+  public int getWorkHoursPerDay() {
+  return workHoursPerDay;
+  }
+  
+  public double getFinalSalary() {
+  return finalSalary;
+  }
+  
+  public String getEmployeeName() {
+  return employeeName;
+  }
+  
+  public int getEmployeeId() {
+  return employeeId;
+  }
+  
+  // Setter methods (Encapsulation)
+  public void setEmployeeName(String name) {
+  this.employeeName = name != null ? name : “”;
+  }
+  
+  public void setEmployeeId(int id) {
+  this.employeeId = id >= 0 ? id : 0;
+  }
+  }
+
+/**
+
+- Main class to demonstrate the Employee class functionality
+  */
+  public class EmployeeManagementSystem {
+  
+  public static void main(String[] args) {
+  Scanner scanner = new Scanner(System.in);
+  
+  ```
+   System.out.println("=== EMPLOYEE MANAGEMENT SYSTEM ===\n");
+   
+   // Get employee basic information
+   System.out.print("Enter employee name: ");
+   String name = scanner.nextLine();
+   
+   System.out.print("Enter employee ID: ");
+   int id = scanner.nextInt();
+   
+   // Create Employee object
+   Employee employee = new Employee(name, id);
+   
+   // Get salary and work hours information
+   System.out.print("Enter employee salary: $");
+   double salary = scanner.nextDouble();
+   
+   System.out.print("Enter work hours per day: ");
+   int hours = scanner.nextInt();
+   
+   // Set employee information
+   employee.getInfo(salary, hours);
+   
+   // Calculate final salary with bonuses
+   employee.calculateFinalSalary();
+   
+   // Display final employee information
+   employee.displayEmployeeInfo();
+   
+   // Demonstrate multiple employees
+   demonstrateMultipleEmployees();
+   
+   scanner.close();
+  ```
+  
+  }
+  
+  /**
+  - Method to demonstrate the Employee class with multiple test cases
+    */
+    public static void demonstrateMultipleEmployees() {
+    System.out.println(”=== DEMONSTRATION WITH SAMPLE EMPLOYEES ===\n”);
+    
+    // Test Case 1: Low salary, normal hours
+    Employee emp1 = new Employee(“Alice Johnson”, 101);
+    emp1.getInfo(400.0, 5);
+    emp1.calculateFinalSalary();
+    emp1.displayEmployeeInfo();
+    
+    // Test Case 2: Normal salary, overtime hours
+    Employee emp2 = new Employee(“Bob Smith”, 102);
+    emp2.getInfo(600.0, 8);
+    emp2.calculateFinalSalary();
+    emp2.displayEmployeeInfo();
+    
+    // Test Case 3: Low salary, overtime hours (both bonuses)
+    Employee emp3 = new Employee(“Carol Davis”, 103);
+    emp3.getInfo(450.0, 9);
+    emp3.calculateFinalSalary();
+    emp3.displayEmployeeInfo();
+    
+    // Test Case 4: High salary, normal hours (no bonus)
+    Employee emp4 = new Employee(“David Wilson”, 104);
+    emp4.getInfo(800.0, 4);
+    emp4.calculateFinalSalary();
+    emp4.displayEmployeeInfo();
+    }
+    }
+
+/*
+COMPILATION AND EXECUTION INSTRUCTIONS:
+
+1. Save the code in a file named: EmployeeManagementSystem.java
+1. Compile the program:
+   javac EmployeeManagementSystem.java
+1. Run the program:
+   java EmployeeManagementSystem
+
+SAMPLE OUTPUT:
+
+=== EMPLOYEE MANAGEMENT SYSTEM ===
+
+Enter employee name: John Doe
+Enter employee ID: 123
+Enter employee salary: $450
+Enter work hours per day: 8
+
+Employee information updated successfully!
+Base Salary: $450.0
+Work Hours per Day: 8 hours
+
+— Calculating Final Salary —
+Low salary bonus applied: +$10.0
+Overtime bonus applied: +$5.0
+Final salary calculation completed.
+
+# === EMPLOYEE INFORMATION ===
+Employee Name: John Doe
+Employee ID: 123
+Base Salary: $450.0
+Work Hours per Day: 8 hours
+Final Salary: $465.0
+Total Bonus Applied: $15.0
+
+KEY FEATURES IMPLEMENTED:
+
+1. ENCAPSULATION:
+- Private instance variables
+- Public getter/setter methods
+- Controlled access to data
+1. ABSTRACTION:
+- Private helper methods for validation
+- Complex logic hidden in private methods
+- Clean public interface
+1. NAMING CONVENTIONS:
+- Class: PascalCase (Employee, EmployeeManagementSystem)
+- Methods: camelCase (getInfo, addSal, addWork)
+- Variables: camelCase (baseSalary, workHoursPerDay)
+- Constants: UPPER_SNAKE_CASE (LOW_SALARY_THRESHOLD)
+1. ADDITIONAL FEATURES:
+- Input validation
+- Multiple constructors
+- Comprehensive error handling
+- Demonstration with test cases
+- Detailed salary breakdown display
+- Constants for magic numbers
+  */
+
+import java.util.Scanner;
+import java.util.ArrayList;
+
+/**
+
+- Student class demonstrating encapsulation, abstraction, and proper naming conventions
+- Manages student information including name, year of joining, salary, and address
+  */
+  class Student {
+  // Private instance variables (Encapsulation)
+  private String studentName;
+  private int yearOfJoining;
+  private double salary;
+  private String address;
+  
+  // Static variable to keep track of total students
+  private static int totalStudents = 0;
+  
+  // Default constructor
+  public Student() {
+  this.studentName = “”;
+  this.yearOfJoining = 0;
+  this.salary = 0.0;
+  this.address = “”;
+  totalStudents++;
+  }
+  
+  // Parameterized constructor
+  public Student(String name, int year, double salary, String address) {
+  this.studentName = name;
+  this.yearOfJoining = year;
+  this.salary = salary;
+  this.address = address;
+  totalStudents++;
+  }
+  
+  // Method to input student information
+  public void inputStudentInfo(Scanner scanner) {
+  System.out.print(“Enter student name: “);
+  this.studentName = scanner.nextLine();
+  
+  ```
+   System.out.print("Enter year of joining: ");
+   while (!scanner.hasNextInt()) {
+       System.out.print("Please enter a valid year: ");
+       scanner.next();
+   }
+   this.yearOfJoining = scanner.nextInt();
+   
+   System.out.print("Enter salary: $");
+   while (!scanner.hasNextDouble()) {
+       System.out.print("Please enter a valid salary: $");
+       scanner.next();
+   }
+   this.salary = scanner.nextDouble();
+   scanner.nextLine(); // Consume newline
+   
+   System.out.print("Enter address: ");
+   this.address = scanner.nextLine();
+   
+   System.out.println("Student information added successfully!\n");
+  ```
+  
+  }
+  
+  // Method to display student information in formatted manner
+  public void displayStudentInfo() {
+  System.out.printf(”%-15s %-18s %-15s %s%n”,
+  studentName, yearOfJoining, “$” + salary, address);
+  }
+  
+  // Private method to validate year (Abstraction)
+  private boolean isValidYear(int year) {
+  int currentYear = java.time.Year.now().getValue();
+  return year >= 1900 && year <= currentYear;
+  }
+  
+  // Private method to validate salary (Abstraction)
+  private boolean isValidSalary(double salary) {
+  return salary >= 0;
+  }
+  
+  // Getter methods (Encapsulation)
+  public String getStudentName() {
+  return studentName;
+  }
+  
+  public int getYearOfJoining() {
+  return yearOfJoining;
+  }
+  
+  public double getSalary() {
+  return salary;
+  }
+  
+  public String getAddress() {
+  return address;
+  }
+  
+  public static int getTotalStudents() {
+  return totalStudents;
+  }
+  
+  // Setter methods with validation (Encapsulation)
+  public void setStudentName(String name) {
+  this.studentName = name != null ? name.trim() : “”;
+  }
+  
+  public void setYearOfJoining(int year) {
+  if (isValidYear(year)) {
+  this.yearOfJoining = year;
+  } else {
+  System.out.println(“Invalid year provided. Year not updated.”);
+  }
+  }
+  
+  public void setSalary(double salary) {
+  if (isValidSalary(salary)) {
+  this.salary = salary;
+  } else {
+  System.out.println(“Invalid salary provided. Salary not updated.”);
+  }
+  }
+  
+  public void setAddress(String address) {
+  this.address = address != null ? address.trim() : “”;
+  }
+  
+  // Static method to display header
+  public static void displayHeader() {
+  System.out.println(”=”.repeat(70));
+  System.out.printf(”%-15s %-18s %-15s %s%n”,
+  “Name”, “Year of joining”, “Salary”, “Address”);
+  System.out.println(”=”.repeat(70));
+  }
+  }
+
+/**
+
+- BankAccount class demonstrating encapsulation and secure banking operations
+- Manages bank account details with deposit and withdrawal functionality
+  */
+  class BankAccount {
+  // Private instance variables (Encapsulation)
+  private String accountHolderName;
+  private String accountNumber;
+  private double accountBalance;
+  private String accountType;
+  private int transactionCount;
+  
+  // Static variables for account management
+  private static int totalAccounts = 0;
+  private static final double MINIMUM_BALANCE = 100.0;
+  private static final double MAXIMUM_WITHDRAWAL_LIMIT = 10000.0;
+  private static final double MAXIMUM_DEPOSIT_LIMIT = 50000.0;
+  
+  // Default constructor
+  public BankAccount() {
+  this.accountHolderName = “”;
+  this.accountNumber = “”;
+  this.accountBalance = 0.0;
+  this.accountType = “Savings”;
+  this.transactionCount = 0;
+  totalAccounts++;
+  }
+  
+  // Parameterized constructor
+  public BankAccount(String holderName, String accountNum, double initialBalance, String type) {
+  this.accountHolderName = holderName;
+  this.accountNumber = accountNum;
+  this.accountBalance = initialBalance >= MINIMUM_BALANCE ? initialBalance : MINIMUM_BALANCE;
+  this.accountType = type;
+  this.transactionCount = 0;
+  totalAccounts++;
+  }
+  
+  /**
+  - Method to deposit money into the account
+  - @param amount - amount to be deposited
+  - @return true if deposit successful, false otherwise
+    */
+    public boolean depositMoney(double amount) {
+    if (isValidDepositAmount(amount)) {
+    this.accountBalance += amount;
+    this.transactionCount++;
+    System.out.printf(“Successfully deposited $%.2f%n”, amount);
+    System.out.printf(“Current balance: $%.2f%n”, accountBalance);
+    return true;
+    } else {
+    System.out.println(“Invalid deposit amount. Transaction failed.”);
+    return false;
+    }
+    }
+  
+  /**
+  - Method to withdraw money from the account
+  - @param amount - amount to be withdrawn
+  - @return true if withdrawal successful, false otherwise
+    */
+    public boolean withdrawMoney(double amount) {
+    if (isValidWithdrawalAmount(amount)) {
+    if (hasSufficientBalance(amount)) {
+    this.accountBalance -= amount;
+    this.transactionCount++;
+    System.out.printf(“Successfully withdrew $%.2f%n”, amount);
+    System.out.printf(“Current balance: $%.2f%n”, accountBalance);
+    return true;
+    } else {
+    System.out.println(“Insufficient balance. Transaction failed.”);
+    System.out.printf(“Current balance: $%.2f%n”, accountBalance);
+    return false;
+    }
+    } else {
+    System.out.println(“Invalid withdrawal amount. Transaction failed.”);
+    return false;
+    }
+    }
+  
+  // Private validation methods (Abstraction)
+  
+  /**
+  - Validates deposit amount
+  - @param amount - amount to validate
+  - @return true if valid, false otherwise
+    */
+    private boolean isValidDepositAmount(double amount) {
+    return amount > 0 && amount <= MAXIMUM_DEPOSIT_LIMIT;
+    }
+  
+  /**
+  - Validates withdrawal amount
+  - @param amount - amount to validate
+  - @return true if valid, false otherwise
+    */
+    private boolean isValidWithdrawalAmount(double amount) {
+    return amount > 0 && amount <= MAXIMUM_WITHDRAWAL_LIMIT;
+    }
+  
+  /**
+  - Checks if account has sufficient balance for withdrawal
+  - @param amount - amount to check
+  - @return true if sufficient balance, false otherwise
+    */
+    private boolean hasSufficientBalance(double amount) {
+    return (accountBalance - amount) >= MINIMUM_BALANCE;
+    }
+  
+  /**
+  - Method to display account information
+    */
+    public void displayAccountInfo() {
+    System.out.println(”\n=== BANK ACCOUNT INFORMATION ===”);
+    System.out.println(“Account Holder: “ + accountHolderName);
+    System.out.println(“Account Number: “ + accountNumber);
+    System.out.println(“Account Type: “ + accountType);
+    System.out.printf(“Current Balance: $%.2f%n”, accountBalance);
+    System.out.println(“Total Transactions: “ + transactionCount);
+    System.out.println(”================================\n”);
+    }
+  
+  /**
+  - Method to check account balance
+  - @return current account balance
+    */
+    public double checkBalance() {
+    System.out.printf(“Current balance: $%.2f%n”, accountBalance);
+    return accountBalance;
+    }
+  
+  // Getter methods (Encapsulation)
+  public String getAccountHolderName() {
+  return accountHolderName;
+  }
+  
+  public String getAccountNumber() {
+  return accountNumber;
+  }
+  
+  public double getAccountBalance() {
+  return accountBalance;
+  }
+  
+  public String getAccountType() {
+  return accountType;
+  }
+  
+  public int getTransactionCount() {
+  return transactionCount;
+  }
+  
+  public static int getTotalAccounts() {
+  return totalAccounts;
+  }
+  
+  // Setter methods with validation (Encapsulation)
+  public void setAccountHolderName(String name) {
+  this.accountHolderName = name != null ? name.trim() : “”;
+  }
+  
+  public void setAccountType(String type) {
+  if (type != null && (type.equalsIgnoreCase(“Savings”) ||
+  type.equalsIgnoreCase(“Current”) ||
+  type.equalsIgnoreCase(“Fixed Deposit”))) {
+  this.accountType = type;
+  } else {
+  System.out.println(“Invalid account type. Type not updated.”);
+  }
+  }
+  }
+
+/**
+
+- Main class to demonstrate Student and BankAccount functionality
+  */
+  public class StudentBankManagementSystem {
+  
+  public static void main(String[] args) {
+  Scanner scanner = new Scanner(System.in);
+  
+  ```
+   // Demonstrate Student class
+   demonstrateStudentClass(scanner);
+   
+   // Demonstrate BankAccount class
+   demonstrateBankAccountClass(scanner);
+   
+   scanner.close();
+  ```
+  
+  }
+  
+  /**
+  - Method to demonstrate Student class functionality
+    */
+    public static void demonstrateStudentClass(Scanner scanner) {
+    System.out.println(”=== STUDENT MANAGEMENT SYSTEM ===\n”);
+    
+    // Create ArrayList to store students
+    ArrayList<Student> students = new ArrayList<>();
+    
+    // Get information for 3 students
+    for (int i = 1; i <= 3; i++) {
+    System.out.println(“Enter information for Student “ + i + “:”);
+    Student student = new Student();
+    student.inputStudentInfo(scanner);
+    students.add(student);
+    }
+    
+    // Display all students in formatted manner
+    System.out.println(“STUDENT INFORMATION SUMMARY:”);
+    Student.displayHeader();
+    
+    for (Student student : students) {
+    student.displayStudentInfo();
+    }
+    
+    System.out.println(”=”.repeat(70));
+    System.out.println(“Total students: “ + Student.getTotalStudents());
+    System.out.println(”\n” + “=”.repeat(50) + “\n”);
+    
+    // Demonstrate with sample data as shown in the requirement
+    demonstrateSampleStudents();
+    }
+  
+  /**
+  - Method to demonstrate with sample student data
+    */
+    public static void demonstrateSampleStudents() {
+    System.out.println(“SAMPLE STUDENT DATA (as per requirement):”);
+    Student.displayHeader();
+    
+    Student student1 = new Student(“Robert”, 1994, 45000.0, “64C- WallsStreet”);
+    Student student2 = new Student(“Sam”, 2000, 52000.0, “68D- WallsStreet”);
+    Student student3 = new Student(“John”, 1999, 48000.0, “26B- WallsStreet”);
+    
+    student1.displayStudentInfo();
+    student2.displayStudentInfo();
+    student3.displayStudentInfo();
+    
+    System.out.println(”=”.repeat(70));
+    System.out.println(”\n” + “=”.repeat(50) + “\n”);
+    }
+  
+  /**
+  - Method to demonstrate BankAccount class functionality
+    */
+    public static void demonstrateBankAccountClass(Scanner scanner) {
+    System.out.println(”=== BANK ACCOUNT MANAGEMENT SYSTEM ===\n”);
+    
+    // Create bank account
+    System.out.print(“Enter account holder name: “);
+    String name = scanner.nextLine();
+    
+    System.out.print(“Enter account number: “);
+    String accountNum = scanner.nextLine();
+    
+    System.out.print(“Enter initial balance: $”);
+    double initialBalance = scanner.nextDouble();
+    
+    System.out.print(“Enter account type (Savings/Current/Fixed Deposit): “);
+    scanner.nextLine(); // Consume newline
+    String type = scanner.nextLine();
+    
+    // Create BankAccount object
+    BankAccount account = new BankAccount(name, accountNum, initialBalance, type);
+    account.displayAccountInfo();
+    
+    // Interactive banking operations
+    boolean continueOperations = true;
+    
+    while (continueOperations) {
+    System.out.println(“Choose an operation:”);
+    System.out.println(“1. Deposit Money”);
+    System.out.println(“2. Withdraw Money”);
+    System.out.println(“3. Check Balance”);
+    System.out.println(“4. Display Account Info”);
+    System.out.println(“5. Exit”);
+    System.out.print(“Enter your choice (1-5): “);
+    
+    ```
+     int choice = scanner.nextInt();
+     
+     switch (choice) {
+         case 1:
+             System.out.print("Enter deposit amount: $");
+             double depositAmount = scanner.nextDouble();
+             account.depositMoney(depositAmount);
+             break;
+             
+         case 2:
+             System.out.print("Enter withdrawal amount: $");
+             double withdrawAmount = scanner.nextDouble();
+             account.withdrawMoney(withdrawAmount);
+             break;
+             
+         case 3:
+             account.checkBalance();
+             break;
+             
+         case 4:
+             account.displayAccountInfo();
+             break;
+             
+         case 5:
+             continueOperations = false;
+             System.out.println("Thank you for using our banking system!");
+             break;
+             
+         default:
+             System.out.println("Invalid choice. Please try again.");
+     }
+     System.out.println();
+    ```
+    
+    }
+    
+    // Demonstrate multiple accounts
+    demonstrateBankingOperations();
+    }
+  
+  /**
+  - Method to demonstrate banking operations with sample data
+    */
+    public static void demonstrateBankingOperations() {
+    System.out.println(”=== DEMONSTRATION WITH SAMPLE ACCOUNTS ===\n”);
+    
+    // Create sample accounts
+    BankAccount acc1 = new BankAccount(“Alice Johnson”, “ACC001”, 1500.0, “Savings”);
+    BankAccount acc2 = new BankAccount(“Bob Smith”, “ACC002”, 2500.0, “Current”);
+    
+    // Demonstrate operations on first account
+    System.out.println(“Operations on Alice’s Account:”);
+    acc1.displayAccountInfo();
+    acc1.depositMoney(500.0);
+    acc1.withdrawMoney(200.0);
+    acc1.withdrawMoney(2000.0); // This should fail due to minimum balance
+    System.out.println();
+    
+    // Demonstrate operations on second account
+    System.out.println(“Operations on Bob’s Account:”);
+    acc2.displayAccountInfo();
+    acc2.depositMoney(1000.0);
+    acc2.withdrawMoney(1500.0);
+    acc2.checkBalance();
+    
+    System.out.println(“Total bank accounts created: “ + BankAccount.getTotalAccounts());
+    }
+    }
+
+/*
+COMPILATION AND EXECUTION INSTRUCTIONS:
+
+1. Save the code in a file named: StudentBankManagementSystem.java
+1. Compile the program:
+   javac StudentBankManagementSystem.java
+1. Run the program:
+   java StudentBankManagementSystem
+
+SAMPLE OUTPUT FOR STUDENT CLASS:
+
+# ======================================================================
+Name            Year of joining   Salary          Address
+
+# Robert          1994               $45000.0        64C- WallsStreet
+Sam             2000               $52000.0        68D- WallsStreet
+John            1999               $48000.0        26B- WallsStreet
+
+SAMPLE OUTPUT FOR BANKACCOUNT CLASS:
+
+# === BANK ACCOUNT INFORMATION ===
+Account Holder: Alice Johnson
+Account Number: ACC001
+Account Type: Savings
+Current Balance: $1500.00
+Total Transactions: 0
+
+Successfully deposited $500.00
+Current balance: $2000.00
+
+Successfully withdrew $200.00
+Current balance: $1800.00
+
+KEY FEATURES IMPLEMENTED:
+
+1. STUDENT CLASS:
+- Encapsulation: Private fields with getter/setter methods
+- Abstraction: Private validation methods
+- Formatted output matching requirement
+- Input validation and error handling
+- Static methods and variables for class-level operations
+1. BANKACCOUNT CLASS:
+- Secure banking operations with validation
+- Minimum balance enforcement
+- Transaction limits for security
+- Comprehensive error handling
+- Transaction counting
+- Multiple account types support
+1. NAMING CONVENTIONS:
+- Classes: PascalCase (Student, BankAccount)
+- Methods: camelCase (depositMoney, withdrawMoney)
+- Variables: camelCase (accountBalance, yearOfJoining)
+- Constants: UPPER_SNAKE_CASE (MINIMUM_BALANCE)
+1. ADDITIONAL FEATURES:
+- Interactive user interface
+- Sample data demonstrations
+- Professional formatting
+- Comprehensive validation
+- Error handling and user feedback
+  */

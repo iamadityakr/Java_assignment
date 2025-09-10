@@ -1,0 +1,482 @@
+import java.util.Scanner;
+
+// Assignment 1: Grade Calculator with proper encapsulation
+class GradeCalculator {
+private int score;
+private char grade;
+
+```
+// Constructor
+public GradeCalculator(int score) {
+    this.score = score;
+    this.grade = calculateGrade();
+}
+
+// Private method to calculate grade (abstraction)
+private char calculateGrade() {
+    if (score >= 90 && score <= 100) {
+        return 'A';
+    } else if (score >= 80) {
+        return 'B';
+    } else if (score >= 70) {
+        return 'C';
+    } else if (score >= 60) {
+        return 'D';
+    } else {
+        return 'F';
+    }
+}
+
+// Getter methods (encapsulation)
+public int getScore() {
+    return score;
+}
+
+public char getGrade() {
+    return grade;
+}
+
+// Method to validate score
+public static boolean isValidScore(int score) {
+    return score >= 0 && score <= 100;
+}
+
+public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    
+    System.out.print("Enter your score (0-100): ");
+    int inputScore = scanner.nextInt();
+    
+    if (isValidScore(inputScore)) {
+        GradeCalculator calculator = new GradeCalculator(inputScore);
+        System.out.println("Your grade is " + calculator.getGrade() + ".");
+    } else {
+        System.out.println("Invalid score. Please enter a score between 0 and 100.");
+    }
+    
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 2: Find Largest of Three Numbers
+class LargestNumberFinder {
+private int firstNumber;
+private int secondNumber;
+private int thirdNumber;
+
+```
+public LargestNumberFinder(int first, int second, int third) {
+    this.firstNumber = first;
+    this.secondNumber = second;
+    this.thirdNumber = third;
+}
+
+// Private method to find largest (abstraction)
+private int findLargest() {
+    int largest = firstNumber;
+    if (secondNumber > largest) {
+        largest = secondNumber;
+    }
+    if (thirdNumber > largest) {
+        largest = thirdNumber;
+    }
+    return largest;
+}
+
+// Public method to get the largest number
+public int getLargestNumber() {
+    return findLargest();
+}
+
+public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    
+    System.out.print("Enter first number: ");
+    int num1 = scanner.nextInt();
+    System.out.print("Enter second number: ");
+    int num2 = scanner.nextInt();
+    System.out.print("Enter third number: ");
+    int num3 = scanner.nextInt();
+    
+    LargestNumberFinder finder = new LargestNumberFinder(num1, num2, num3);
+    System.out.println("The largest number is " + finder.getLargestNumber() + ".");
+    
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 3: Triangle Type Classifier
+class TriangleClassifier {
+private double sideA;
+private double sideB;
+private double sideC;
+
+```
+public TriangleClassifier(double a, double b, double c) {
+    this.sideA = a;
+    this.sideB = b;
+    this.sideC = c;
+}
+
+// Private method to validate triangle (abstraction)
+private boolean isValidTriangle() {
+    return (sideA + sideB > sideC) && (sideB + sideC > sideA) && (sideA + sideC > sideB)
+            && sideA > 0 && sideB > 0 && sideC > 0;
+}
+
+// Private method to classify triangle type (abstraction)
+private String classifyTriangle() {
+    if (!isValidTriangle()) {
+        return "Invalid triangle";
+    }
+    
+    if (sideA == sideB && sideB == sideC) {
+        return "equilateral";
+    } else if (sideA == sideB || sideB == sideC || sideA == sideC) {
+        return "isosceles";
+    } else {
+        return "scalene";
+    }
+}
+
+public String getTriangleType() {
+    return classifyTriangle();
+}
+
+public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    
+    System.out.print("Enter the length of side 1: ");
+    double side1 = scanner.nextDouble();
+    System.out.print("Enter the length of side 2: ");
+    double side2 = scanner.nextDouble();
+    System.out.print("Enter the length of side 3: ");
+    double side3 = scanner.nextDouble();
+    
+    TriangleClassifier classifier = new TriangleClassifier(side1, side2, side3);
+    String triangleType = classifier.getTriangleType();
+    
+    if (triangleType.equals("Invalid triangle")) {
+        System.out.println("The given sides do not form a valid triangle.");
+    } else {
+        System.out.println("The triangle is " + triangleType + ".");
+    }
+    
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 4: Password Strength Checker
+class PasswordStrengthChecker {
+private String password;
+
+```
+public PasswordStrengthChecker(String password) {
+    this.password = password;
+}
+
+// Private methods for password validation (abstraction)
+private boolean hasMinLength(int minLength) {
+    return password.length() >= minLength;
+}
+
+private boolean hasUpperCase() {
+    return password.matches(".*[A-Z].*");
+}
+
+private boolean hasLowerCase() {
+    return password.matches(".*[a-z].*");
+}
+
+private boolean hasDigit() {
+    return password.matches(".*\\d.*");
+}
+
+private boolean hasSpecialCharacter() {
+    return password.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*");
+}
+
+// Public method to check password strength
+public String checkStrength() {
+    if (hasMinLength(8) && hasUpperCase() && hasLowerCase() && hasDigit() && hasSpecialCharacter()) {
+        return "Strong";
+    } else if (hasMinLength(6) && hasUpperCase() && hasLowerCase() && hasDigit()) {
+        return "Medium";
+    } else {
+        return "Weak";
+    }
+}
+
+public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    
+    System.out.print("Enter your password: ");
+    String inputPassword = scanner.nextLine();
+    
+    PasswordStrengthChecker checker = new PasswordStrengthChecker(inputPassword);
+    System.out.println("Password strength: " + checker.checkStrength() + ".");
+    
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 5: Number Reverser
+class NumberReverser {
+private int originalNumber;
+private int reversedNumber;
+
+```
+public NumberReverser(int number) {
+    this.originalNumber = number;
+    this.reversedNumber = reverseNumber();
+}
+
+// Private method to reverse the number (abstraction)
+private int reverseNumber() {
+    int num = Math.abs(originalNumber); // Handle negative numbers
+    int reversed = 0;
+    
+    while (num > 0) {
+        reversed = reversed * 10 + num % 10;
+        num /= 10;
+    }
+    
+    return originalNumber < 0 ? -reversed : reversed;
+}
+
+public int getReversedNumber() {
+    return reversedNumber;
+}
+
+public int getOriginalNumber() {
+    return originalNumber;
+}
+
+public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    
+    System.out.print("Enter an integer: ");
+    int number = scanner.nextInt();
+    
+    NumberReverser reverser = new NumberReverser(number);
+    System.out.println("The reversed number is " + reverser.getReversedNumber() + ".");
+    
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 6: Prime Number Checker
+class PrimeNumberChecker {
+private int number;
+
+```
+public PrimeNumberChecker(int number) {
+    this.number = number;
+}
+
+// Private method to check if number is prime (abstraction)
+private boolean isPrime() {
+    if (number <= 1) {
+        return false;
+    }
+    if (number <= 3) {
+        return true;
+    }
+    if (number % 2 == 0 || number % 3 == 0) {
+        return false;
+    }
+    
+    // Check for divisors from 5 to sqrt(number)
+    for (int i = 5; i * i <= number; i += 6) {
+        if (number % i == 0 || number % (i + 2) == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+public boolean checkPrime() {
+    return isPrime();
+}
+
+public int getNumber() {
+    return number;
+}
+
+public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    
+    System.out.print("Enter an integer: ");
+    int inputNumber = scanner.nextInt();
+    
+    PrimeNumberChecker checker = new PrimeNumberChecker(inputNumber);
+    
+    if (checker.checkPrime()) {
+        System.out.println(inputNumber + " is a prime number.");
+    } else {
+        System.out.println(inputNumber + " is not a prime number.");
+    }
+    
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 7: Sum of Digits Calculator
+class DigitSumCalculator {
+private int number;
+private int digitSum;
+
+```
+public DigitSumCalculator(int number) {
+    this.number = number;
+    this.digitSum = calculateDigitSum();
+}
+
+// Private method to calculate sum of digits (abstraction)
+private int calculateDigitSum() {
+    int num = Math.abs(number); // Handle negative numbers
+    int sum = 0;
+    
+    while (num > 0) {
+        sum += num % 10;
+        num /= 10;
+    }
+    
+    return sum;
+}
+
+public int getDigitSum() {
+    return digitSum;
+}
+
+public int getNumber() {
+    return number;
+}
+
+public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    
+    System.out.print("Enter an integer: ");
+    int inputNumber = scanner.nextInt();
+    
+    DigitSumCalculator calculator = new DigitSumCalculator(inputNumber);
+    System.out.println("The sum of the digits is " + calculator.getDigitSum() + ".");
+    
+    scanner.close();
+}
+```
+
+}
+
+// Assignment 8: Diamond Pattern Printer
+class DiamondPatternPrinter {
+private int maxRows;
+
+```
+public DiamondPatternPrinter(int maxRows) {
+    this.maxRows = maxRows;
+}
+
+// Private method to print spaces (abstraction)
+private void printSpaces(int count) {
+    for (int i = 0; i < count; i++) {
+        System.out.print(" ");
+    }
+}
+
+// Private method to print stars (abstraction)
+private void printStars(int count) {
+    for (int i = 0; i < count; i++) {
+        System.out.print("* ");
+    }
+}
+
+// Private method to print upper half of diamond (abstraction)
+private void printUpperHalf() {
+    for (int i = 1; i <= maxRows; i += 2) {
+        printStars(i);
+        System.out.println();
+    }
+}
+
+// Private method to print lower half of diamond (abstraction)
+private void printLowerHalf() {
+    for (int i = maxRows - 2; i >= 1; i -= 2) {
+        printStars(i);
+        System.out.println();
+    }
+}
+
+// Public method to print complete diamond pattern
+public void printDiamond() {
+    printUpperHalf();
+    printLowerHalf();
+}
+
+public static void main(String[] args) {
+    // Creating diamond pattern with maximum 9 stars in middle row
+    DiamondPatternPrinter printer = new DiamondPatternPrinter(9);
+    printer.printDiamond();
+}
+```
+
+}
+
+/*
+COMPILATION AND EXECUTION INSTRUCTIONS:
+
+1. Save each class in a separate .java file:
+- GradeCalculator.java
+- LargestNumberFinder.java
+- TriangleClassifier.java
+- PasswordStrengthChecker.java
+- NumberReverser.java
+- PrimeNumberChecker.java
+- DigitSumCalculator.java
+- DiamondPatternPrinter.java
+1. Compile each file:
+   javac GradeCalculator.java
+   javac LargestNumberFinder.java
+   (and so on for all files)
+1. Run each program:
+   java GradeCalculator
+   java LargestNumberFinder
+   java TriangleClassifier
+   java PasswordStrengthChecker
+   java NumberReverser
+   java PrimeNumberChecker
+   java DigitSumCalculator
+   java DiamondPatternPrinter
+
+DESIGN PRINCIPLES IMPLEMENTED:
+
+1. ENCAPSULATION:
+- All instance variables are private
+- Access to data is provided through public getter methods
+- Internal logic is hidden from external classes
+1. ABSTRACTION:
+- Complex operations are broken into smaller private methods
+- Implementation details are hidden from the user
+- Public interface provides only necessary methods
+1. NAMING CONVENTIONS:
+- Classes use PascalCase (e.g., GradeCalculator)
+- Methods and variables use camelCase (e.g., calculateGrade, firstNumber)
+- Constants would use UPPER_SNAKE_CASE
+- Method names clearly describe their functionality
+1. SINGLE RESPONSIBILITY:
+- Each class has a single, well-defined purpose
+- Methods perform specific, focused tasks
+- Code is modular and maintainable
+  */
